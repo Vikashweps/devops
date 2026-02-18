@@ -1,10 +1,10 @@
-FROM nginx:stable-alpine3.23-perl
+FROM python:3.12-slim
 
 WORKDIR /app
 
 COPY requirements.txt .
 COPY app.py .
-
+RUN pip install --no-cache-dir -r requirements.txt
 EXPOSE 8085
 
-CMD ["sh", "-c", "python app.py & nginx -g 'daemon off;'"]
+CMD ["python", "app.py"]
